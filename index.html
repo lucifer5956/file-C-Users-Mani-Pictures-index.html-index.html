@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love U Cutie 💖💕</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #2b0033, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: monospace;
+      overflow: hidden;
+      color: #ff6fae;
+    }
+
+    .container {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .heart {
+      font-size: 18px;
+      line-height: 1.1;
+      white-space: pre;
+      animation: beat 1.2s infinite;
+      user-select: none;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .text {
+      margin-top: 15px;
+      font-size: 26px;
+      letter-spacing: 3px;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff6fae; }
+      to { text-shadow: 0 0 30px #ffb3d9; }
+    }
+
+    .message {
+      margin-top: 12px;
+      font-size: 18px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 5s linear forwards;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" onclick="heartClicked()">
+    <div class="heart">
+  **     **   ****     ****
+ ****** ****** ****** ******
+ ***************************
+  *************************
+    *********************
+       ***************
+          *********
+             ***
+              *
+    </div>
+
+    <div class="text">I&nbsp;LOVE&nbsp;U&nbsp;CUTIE&nbsp;💖💕</div>
+    <div class="message" id="msg">You make my world brighter ✨</div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    const msg = document.getElementById("msg");
+
+    function heartClicked() {
+      // play music
+      if (music.paused) {
+        music.play();
+      }
+
+      // show message
+      msg.classList.add("show");
+
+      // heart burst
+      for (let i = 0; i < 15; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+
+</body>
+</html>
